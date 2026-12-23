@@ -2,7 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 const Logo = ({ variant = 'light', size = 'medium', className = '', to = '/' }) => {
-  const logoPath = '/LOGO-removebg-preview (1).png';
+  // Root-absolute would miss the deployed base path (the site is served
+  // under /Synox/ on GitHub Pages), so resolve against BASE_URL.
+  const logoPath = `${import.meta.env.BASE_URL}LOGO-removebg-preview (1).png`;
   
   const isDark = variant === 'dark';
   const textColor = isDark ? '#000000' : '#ffffff';
