@@ -30,15 +30,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      # No VITE_BASE here: the site is served at the root of its own
+      # domain, so vite.config.js falls back to base '/'. Set VITE_BASE to
+      # a subpath only if it ever moves back to a project URL.
       - name: Build
         run: npm run build
-        env:
-          # GitHub Pages serves this repo at /Synox/. Remove this env block
-          # (and the CNAME step below) if the site moves to the apex domain.
-          VITE_BASE: /Synox/
-
-      - name: Drop CNAME (apex domain is served from another repo)
-        run: rm -f dist/CNAME
 
       - name: Copy index.html to 404.html for SPA routing
         run: cp dist/index.html dist/404.html

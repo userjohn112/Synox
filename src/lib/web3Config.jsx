@@ -9,7 +9,7 @@ export const projectId = 'c1781fc3ba2a35921bf75086dff1cc65';
 const metadata = {
   name: 'Synox Banking',
   description: 'Synox International Banking',
-  url: 'https://synox-banking.vercel.app', 
+  url: 'https://synoxbanklngandtrade.com',
   icons: ['https://avatars.githubusercontent.com/u/37784886']
 };
 

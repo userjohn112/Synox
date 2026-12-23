@@ -2,7 +2,7 @@ const EMAILJS_URL = 'https://api.emailjs.com/api/v1.0/email/send';
 const SERVICE_ID = 'service_w4cjf6q';
 const TEMPLATE_ID = 'template_8bwpsjg';
 const PUBLIC_KEY = '5D0mjvJ4CKC13XHpl';
-const APP_URL = 'https://synoxbankandtrade.com';
+const APP_URL = 'https://synoxbanklngandtrade.com';
 
 export const EmailService = {
   sendEmail: async (templateParams) => {
