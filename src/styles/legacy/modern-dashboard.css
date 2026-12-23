@@ -280,3 +280,61 @@ body.dashboard-body {
   font-size: 1rem;
   font-weight: 500;
 }
+
+/* ============================================================
+ * Design-review fixes
+ * ============================================================ */
+
+/* The quick-action tiles are now real <button>s so they can be reached by
+ * keyboard; inherit typography so they look identical to before. */
+button.action-squircle {
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  appearance: none;
+}
+
+/* Bootstrap's `*-subtle` backgrounds are paired with `*-text-emphasis`, not
+ * with the raw `text-warning` / `text-info` values. `#ffc107` on `#fff3cd`
+ * is about 1.6:1 — the badge label was effectively unreadable. */
+.badge.bg-warning-subtle.text-warning {
+  color: #664d03 !important;
+}
+
+.badge.bg-info-subtle.text-info {
+  color: #055160 !important;
+}
+
+.badge.bg-primary-subtle.text-primary {
+  color: #002d72 !important;
+}
+
+/* `.page-header-subtitle` was #6c757d on the #f4f7f6 page background: 4.3:1,
+ * just under the 4.5:1 minimum for body-size text. */
+.page-header-subtitle {
+  color: #5c636a;
+}
+
+/* Disabled controls must still be legible (and these are money limits). */
+.form-control:disabled,
+.form-select:disabled,
+.premium-input:disabled {
+  color: #495057;
+  opacity: 1;
+}
+
+/* Toggle switches carry real settings; make the off state visible against the
+ * card background instead of relying on a hairline border. */
+.form-switch .form-check-input {
+  border-color: #adb5bd;
+}
+
+.form-switch .form-check-input:checked {
+  background-color: #002d72;
+  border-color: #002d72;
+}
+
+.form-switch .form-check-input:focus-visible {
+  outline: 3px solid #0057d9;
+  outline-offset: 2px;
+}

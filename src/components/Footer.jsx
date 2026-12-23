@@ -65,12 +65,12 @@ const Footer = () => {
 
         <div className="row align-items-center">
           <div className="col-md-6 mb-3 mb-md-0">
-            <p className="mb-0 text-secondary fontSize-sm">
+            <p className="mb-0 text-secondary small">
               &copy; {new Date().getFullYear()} Synox International Bank & Trade. All rights reserved. Registered with Global Financial Authority.
             </p>
           </div>
           <div className="col-md-6">
-            <ul className="list-inline mb-0 text-md-end fontSize-sm">
+            <ul className="list-inline mb-0 text-md-end small">
               <li className="list-inline-item"><Link to="/terms" className="text-secondary text-decoration-none px-2">Terms</Link></li>
               <li className="list-inline-item"><Link to="/privacy" className="text-secondary text-decoration-none px-2">Privacy</Link></li>
               <li className="list-inline-item"><Link to="/disclaimer" className="text-secondary text-decoration-none px-2">Disclaimers</Link></li>

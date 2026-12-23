@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { SynoxDB } from '../lib/synoxDB';
 import DashboardLayout from '../components/dashboard/DashboardLayout';
+import Toast from '../components/common/Toast';
 import { useNavigate } from 'react-router-dom';
 
 const ProfileSettingsPage = () => {
@@ -10,6 +11,7 @@ const ProfileSettingsPage = () => {
   const [phone, setPhone] = useState('+1 (555) 000-0000');
   const [address, setAddress] = useState('100 Wall Street, New York, NY 10005');
   const [tfa, setTfa] = useState(true);
+  const [toast, setToast] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -33,14 +35,16 @@ const ProfileSettingsPage = () => {
     const userId = sessionStorage.getItem('synox_user_id');
     const updated = await SynoxDB.updateUser(userId, { full_name: fullName, email });
     if (updated) {
-      alert('Profile details updated successfully!');
+      setToast({ tone: 'success', message: 'Profile details saved.' });
       setUser({ ...user, full_name: fullName, email });
+    } else {
+      setToast({ tone: 'error', message: 'We could not save your details. Please try again.' });
     }
   };
 
   const handleSecuritySubmit = (e) => {
     e.preventDefault();
-    alert('Security settings updated!');
+    setToast({ tone: 'success', message: 'Security settings saved.' });
   };
 
   const updateProfilePicture = (e) => {
@@ -65,15 +69,17 @@ const ProfileSettingsPage = () => {
         <div className="d-flex justify-content-between align-items-center mb-4">
           <div>
             <div className="page-header-subtitle">Settings</div>
-            <div className="page-header-title">Profile Information</div>
+            <h1 className="page-header-title">Profile Information</h1>
           </div>
         </div>
+
+        <Toast message={toast?.message} tone={toast?.tone} onDismiss={() => setToast(null)} />
 
         <div className="row g-4">
           {/* Profile Details */}
           <div className="col-lg-7 delay-100 animate-fade-in-up">
             <div className="neo-card p-4 p-md-5 h-100">
-              <h5 className="font-weight-bold mb-4 pb-3 border-bottom" style={{ color: '#001f54' }}>
+              <h5 className="fw-bold mb-4 pb-3 border-bottom" style={{ color: '#001f54' }}>
                 Personal Details
               </h5>
               
@@ -117,7 +123,7 @@ const ProfileSettingsPage = () => {
                   </button>
                 </div>
                 <div className="ms-sm-4 mt-3 mt-sm-0 text-center text-sm-start">
-                  <h5 className="font-weight-bold mb-1 text-dark">{user.full_name}</h5>
+                  <h5 className="fw-bold mb-1 text-dark">{user.full_name}</h5>
                   <p className="text-muted small mb-2">Private Wealth Client</p>
                   <span className="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill fw-bold"><i className="fas fa-shield-check me-1"></i> Fully Verified</span>
                 </div>
@@ -168,14 +174,14 @@ const ProfileSettingsPage = () => {
           {/* Security Box */}
           <div className="col-lg-5 delay-200 animate-fade-in-up">
             <div className="neo-card p-4 p-md-5 h-100">
-              <h5 className="font-weight-bold mb-4 pb-3 border-bottom" style={{ color: '#001f54' }}>
+              <h5 className="fw-bold mb-4 pb-3 border-bottom" style={{ color: '#001f54' }}>
                 Security Settings
               </h5>
               
               <div className="d-flex align-items-center mb-4 p-4 rounded-4" style={{ background: 'rgba(25, 135, 84, 0.05)', border: '1px solid rgba(25, 135, 84, 0.1)' }}>
                 <i className="fas fa-shield-alt text-success fs-2 me-3"></i>
                 <div>
-                  <h6 className="font-weight-bold mb-1 text-dark">Account Secure</h6>
+                  <h6 className="fw-bold mb-1 text-dark">Account Secure</h6>
                   <p className="text-muted small mb-0">Your settings meet our high standards.</p>
                 </div>
               </div>
@@ -202,7 +208,7 @@ const ProfileSettingsPage = () => {
                 
                 <div className="d-flex justify-content-between align-items-center mb-4 p-3 bg-light rounded-4" style={{ border: '1px solid rgba(0,0,0,0.05)' }}>
                   <div>
-                    <span className="font-weight-bold d-block text-dark">Two-Factor Auth</span>
+                    <span className="fw-bold d-block text-dark">Two-Factor Auth</span>
                     <small className="text-muted">Verification code required.</small>
                   </div>
                   <div className="form-check form-switch fs-4 mb-0">

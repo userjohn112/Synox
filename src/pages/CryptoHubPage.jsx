@@ -506,7 +506,7 @@ const CryptoHubPage = () => {
                 <div className="crypto-activation-title">Activate Crypto Portfolio</div>
                 <div className="crypto-activation-subtitle">Unlock institutional trading tools and deep liquidity pools.</div>
 
-                <div className="crypto-activation-form-card text-left">
+                <div className="crypto-activation-form-card text-start">
                   {/* Step Progress */}
                   {stepTransitioning ? (
                     <div className="crypto-step-transition">
@@ -800,7 +800,7 @@ const CryptoHubPage = () => {
               )}
 
               {activeTab === 'trades' && (
-                <div className="animate__animated animate__fadeIn">
+                <div className="animated fadeIn">
                   <div className="d-flex justify-content-between align-items-center mb-4">
                     <h5 className="fw-bold mb-0 text-dark">Active Trades</h5>
                     <span className="badge bg-primary rounded-pill px-3 py-2">{userTrades.open_trades?.length || 0} Open</span>
@@ -876,7 +876,7 @@ const CryptoHubPage = () => {
               )}
 
               {activeTab === 'history' && (
-                <div className="animate__animated animate__fadeIn">
+                <div className="animated fadeIn">
                   <div className="d-flex justify-content-between align-items-center mb-4">
                     <h5 className="fw-bold mb-0 text-dark">Trading History</h5>
                     <span className="badge bg-secondary rounded-pill px-3 py-2">{userTrades.closed_trades?.length || 0} Records</span>
@@ -1038,7 +1038,7 @@ const CryptoHubPage = () => {
               </div>
 
               {modalSuccess ? (
-                <div className="text-center py-4 animate__animated animate__zoomIn">
+                <div className="text-center py-4 animated zoomIn">
                   <div className="bg-success text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3 shadow-lg" style={{ width: '70px', height: '70px' }}>
                     <i className="fas fa-check fs-3"></i>
                   </div>

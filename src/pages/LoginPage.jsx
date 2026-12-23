@@ -11,6 +11,8 @@ const LoginPage = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [userData, setUserData] = useState(null);
+  const [showPassword, setShowPassword] = useState(false);
+  const [notice, setNotice] = useState('');
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -76,14 +78,22 @@ const LoginPage = () => {
 
   const resendOTP = async () => {
     setError('');
+    setNotice('');
     setLoading(true);
     const otpSent = await SynoxDB.sendOTPEmail(userData.email);
     setLoading(false);
     if (otpSent && otpSent.success !== false) {
-      alert('A new OTP has been sent to your email.');
+      setNotice('A new verification code has been sent to your email.');
     } else {
-      setError('Failed to resend OTP.');
+      setError('Failed to resend the verification code. Please try again.');
     }
+  };
+
+  const cancelVerification = () => {
+    setStep(1);
+    setOtp('');
+    setError('');
+    setNotice('');
   };
 
   return (
@@ -107,7 +117,7 @@ const LoginPage = () => {
               {/* Conditionally show welcome text on step 2 */}
               {step === 2 && userData && (
                 <div id="profile-welcome-section" className="text-center mb-4">
-                  <h5 className="font-weight-bold mb-1" style={{ color: '#002d72' }} id="welcome-name">
+                  <h5 className="fw-bold mb-1" style={{ color: '#002d72' }} id="welcome-name">
                     Identity Verification
                   </h5>
                   <p className="text-muted small">Please enter the security code sent to your email.</p>
@@ -128,6 +138,7 @@ const LoginPage = () => {
                       className="form-control"
                       id="userInput"
                       placeholder=" "
+                      autoComplete="username"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -135,25 +146,42 @@ const LoginPage = () => {
                     <label className="floating-label" htmlFor="userInput">Client ID / Email</label>
                   </div>
 
-                  <div className="form-group form-floating">
+                  <div className="form-group form-floating position-relative">
                     <input
-                      type="password"
-                      className="form-control"
+                      type={showPassword ? 'text' : 'password'}
+                      className="form-control pe-5"
                       id="passInput"
                       placeholder=" "
+                      autoComplete="current-password"
                       required
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                     />
                     <label className="floating-label" htmlFor="passInput">Password</label>
+                    <button
+                      type="button"
+                      className="password-toggle"
+                      onClick={() => setShowPassword(!showPassword)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      aria-pressed={showPassword}
+                    >
+                      <i className={`fas ${showPassword ? 'fa-eye-slash' : 'fa-eye'}`} aria-hidden="true"></i>
+                    </button>
                   </div>
 
-                  {error && <div className="error-message show">{error}</div>}
+                  {error && <div className="error-message show" role="alert">{error}</div>}
 
-                  <div className="d-flex justify-content-between align-items-center mb-4">
-                    <a href="#" className="small text-dark font-weight-bold" style={{ color: '#9e7a2e' }}>
+                  <div className="mb-4">
+                    <button
+                      type="button"
+                      className="link-button"
+                      onClick={() => {
+                        if (window.Tawk_API) { window.Tawk_API.showWidget(); window.Tawk_API.maximize(); }
+                        else setNotice('Please contact concierge@synox-bank.com to recover your credentials.');
+                      }}
+                    >
                       Forgot credentials?
-                    </a>
+                    </button>
                   </div>
 
                   <button type="submit" className={`btn-premium ${loading ? 'loading' : ''}`} disabled={loading}>
@@ -179,6 +207,9 @@ const LoginPage = () => {
                           className="form-control text-center"
                           id="otpInput"
                           placeholder=" "
+                          inputMode="numeric"
+                          autoComplete="one-time-code"
+                          maxLength={6}
                           style={{ letterSpacing: '4px', fontWeight: 700, fontSize: '1.5rem' }}
                           required
                           value={otp}
@@ -190,7 +221,8 @@ const LoginPage = () => {
                         </label>
                       </div>
 
-                      {error && <div className="error-message show">{error}</div>}
+                      {error && <div className="error-message show" role="alert">{error}</div>}
+                      {notice && <div className="notice-message" role="status">{notice}</div>}
 
                       <button type="submit" className={`btn-premium mt-4 ${loading ? 'loading' : ''}`} disabled={loading || !otp}>
                         <span>Verify Identity</span>
@@ -198,19 +230,30 @@ const LoginPage = () => {
                       </button>
 
                   <div className="text-center mt-3">
-                    <a href="#" className="small text-primary" onClick={(e) => { e.preventDefault(); resendOTP(); }} style={{ color: '#9e7a2e', fontWeight: 600 }}>
-                      Resend OTP
-                    </a>
-                    <span className="mx-2 text-muted">|</span>
-                    <a href="#" className="small text-muted" onClick={() => window.location.reload()}>Cancel</a>
+                    <button type="button" className="link-button" onClick={resendOTP} disabled={loading}>
+                      Resend code
+                    </button>
+                    <span className="mx-2 text-muted" aria-hidden="true">|</span>
+                    <button type="button" className="link-button link-button--muted" onClick={cancelVerification}>
+                      Cancel
+                    </button>
                   </div>
                 </form>
               </div>
             )}
 
+            {step === 1 && (
+              <p className="text-center small text-muted mt-4 mb-0">
+                New to Synox?{' '}
+                <Link to="/register" className="fw-bold" style={{ color: '#9e7a2e' }}>
+                  Open an account
+                </Link>
+              </p>
+            )}
+
             <div className="text-center mt-4">
               <p className="small text-muted mb-0">
-                <i className="fas fa-lock me-"></i> 256-bit End-to-End Encryption
+                <i className="fas fa-lock me-1" aria-hidden="true"></i> 256-bit End-to-End Encryption
               </p>
             </div>
           </div>

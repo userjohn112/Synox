@@ -138,19 +138,19 @@ const WithdrawPage = () => {
   return (
     <>
     <DashboardLayout notificationType="crypto" sidebarOverride={cryptoSidebarOverride}>
-      <div className="container-fluid py-5">
+      <div className="py-2 py-md-3">
         <div className="row justify-content-center">
           <div className="col-12 col-md-8 col-lg-6">
             
             {/* Header Section */}
             <div className="text-center mb-5 animate-fade-in-up">
               <div className="page-header-subtitle">Crypto Hub</div>
-              <div className="page-header-title">Quick Withdrawal</div>
+              <h1 className="page-header-title">Quick Withdrawal</h1>
             </div>
 
             {/* Stepper */}
             {step < 5 && (
-              <div className="d-flex align-items-center justify-content-center mb-5 px-3 animate__animated animate__fadeIn">
+              <div className="d-flex align-items-center justify-content-center mb-5 px-3 animated fadeIn">
                 {[1, 2, 4].map((s, idx) => (
                   <React.Fragment key={s}>
                     <div className="d-flex flex-column align-items-center">
@@ -165,9 +165,12 @@ const WithdrawPage = () => {
                            }}>
                         {step > s ? <i className="fas fa-check"></i> : (s === 4 ? 3 : s)}
                       </div>
+                      <span className="mt-2 small fw-bold text-uppercase d-none d-sm-block" style={{ fontSize: '0.6rem', color: step >= s ? BRAND_BLUE : '#8e99ad', letterSpacing: '1px' }}>
+                        {s === 1 ? 'Amount' : s === 2 ? 'Asset' : 'Confirm'}
+                      </span>
                     </div>
                     {idx < 2 && (
-                      <div className="flex-grow-1 mx-2" style={{ height: '2px', background: step > s ? BRAND_BLUE : '#dee2e6', marginTop: '0px' }}></div>
+                      <div className="flex-grow-1 mx-2" style={{ height: '2px', background: step > s ? BRAND_BLUE : '#dee2e6', marginTop: '-22px' }} aria-hidden="true"></div>
                     )}
                   </React.Fragment>
                 ))}
@@ -179,7 +182,7 @@ const WithdrawPage = () => {
                 
                 {/* STEP 1: AMOUNT */}
                 {step === 1 && (
-                  <div className="animate__animated animate__fadeIn">
+                  <div className="animated fadeIn">
                     <div className="text-center mb-4">
                       <div className="small fw-bold text-uppercase mb-2" style={{ color: '#8094ae', letterSpacing: '1px' }}>Available Crypto Balance</div>
                       <div className="h2 fw-bold mb-4" style={{ color: BRAND_BLUE }}>$ {totalCryptoValue.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</div>
@@ -217,7 +220,7 @@ const WithdrawPage = () => {
 
                 {/* STEP 2: METHOD & ADDRESS */}
                 {step === 2 && (
-                  <div className="animate__animated animate__fadeIn">
+                  <div className="animated fadeIn">
                     <div className="text-center mb-4">
                       <h5 className="fw-bold mb-1">Select Transfer Method</h5>
                       <p className="text-muted small">Choose your preferred network</p>
@@ -248,7 +251,7 @@ const WithdrawPage = () => {
                     </div>
 
                     {method && (
-                      <div className="animate__animated animate__fadeInUp">
+                      <div className="animated fadeInUp">
                         <div className="mb-4">
                           <label className="form-label fw-bold small text-muted text-uppercase">Your {method} Wallet Address</label>
                           <div className="bg-light rounded-3 p-1">
@@ -285,7 +288,7 @@ const WithdrawPage = () => {
 
                 {/* STEP 3: PROCESSING */}
                 {step === 3 && (
-                  <div className="text-center py-5 animate__animated animate__fadeIn">
+                  <div className="text-center py-5 animated fadeIn">
                     <div className="spinner-border mb-4" style={{ width: '3.5rem', height: '3.5rem', color: BRAND_BLUE, borderWidth: '3px' }} role="status"></div>
                     <h4 className="fw-bold mb-2" style={{ color: BRAND_BLUE }}>Processing Request</h4>
                     <p className="text-muted">Synchronizing with node network...</p>
@@ -294,7 +297,7 @@ const WithdrawPage = () => {
 
                 {/* STEP 4: CONFIRMATION SUMMARY */}
                 {step === 4 && (
-                  <div className="animate__animated animate__fadeIn">
+                  <div className="animated fadeIn">
                     <div className="text-center mb-4">
                       <h5 className="fw-bold">Confirm Transaction</h5>
                       <p className="text-muted small">Please verify all details before proceeding</p>
@@ -342,7 +345,7 @@ const WithdrawPage = () => {
 
                 {/* STEP 5: SUCCESS */}
                 {step === 5 && (
-                  <div className="text-center animate__animated animate__zoomIn">
+                  <div className="text-center animated zoomIn">
                     <div className="mb-4">
                       <div className="bg-success text-white rounded-circle d-flex align-items-center justify-content-center mx-auto shadow-lg" style={{ width: '80px', height: '80px' }}>
                         <i className="fas fa-paper-plane fs-3"></i>

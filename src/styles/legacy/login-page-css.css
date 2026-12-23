@@ -111,24 +111,26 @@ html {
 
 .form-control {
   border: none;
-  border-bottom: 2px solid #e1e4e8;
+  border-bottom: 2px solid #aab2bd;
   border-radius: 0;
   padding: 10px 5px;
   font-size: 1rem;
+  color: #1b2434;
   background: transparent;
-  transition: all 0.3s;
+  transition: border-color 0.3s, box-shadow 0.3s;
 }
 
 .form-control:focus {
-  box-shadow: none;
-  border-bottom-color: var(--brand-gold);
+  box-shadow: 0 2px 0 0 var(--brand-gold-dark);
+  border-bottom-color: var(--brand-gold-dark);
+  outline: none;
 }
 
 .floating-label {
   position: absolute;
   top: 10px;
   left: 5px;
-  color: #999;
+  color: #5a6472;
   transition: 0.2s ease all;
   pointer-events: none;
 }
@@ -240,6 +242,14 @@ html {
   }
 }
 
+.btn-premium.loading .loading-spinner {
+  display: block;
+}
+
+.btn-premium.loading span {
+  opacity: 0.75;
+}
+
 .loading-spinner {
   display: none;
   width: 20px;
@@ -258,9 +268,15 @@ html {
 }
 
 .error-message {
-  color: #dc3545;
+  color: #a4161a;
+  background: #fdf2f2;
+  border: 1px solid #f5c2c7;
+  border-left: 4px solid #a4161a;
+  border-radius: 6px;
+  padding: 10px 12px;
   font-size: 0.85rem;
-  margin-top: 0.5rem;
+  line-height: 1.45;
+  margin: 0 0 1rem;
   display: none;
 }
 
@@ -268,23 +284,75 @@ html {
   display: block;
 }
 
-/* === Page Navigation Styles === */
-#landing-page {
-  display: block;
-}
-
-#login-page {
-  display: none;
-}
-
-body.show-login #landing-page {
-  display: none;
-}
-
-body.show-login #login-page {
-  display: block;
-}
-
+/* === Page Navigation Styles ===
+   The `#login-page { display:none }` / `body.show-login` pair came from the
+   original single-file HTML build. React Router renders one page at a time,
+   and the body class was only applied in an effect that runs after the first
+   paint, so the form flashed blank on load. Routing owns this now. */
 body.show-login {
   overflow-y: auto;
+}
+
+/* --- Password reveal toggle --- */
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #5a6472;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.password-toggle:hover {
+  color: var(--brand-navy);
+}
+
+/* --- Text buttons that read as links ---
+   Used in place of `<a href="#">`, which announces as a link to a screen
+   reader and moves focus to the top of the page when activated. */
+.link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--brand-gold-dark);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link-button:hover {
+  color: var(--brand-navy);
+}
+
+.link-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.link-button--muted {
+  color: #5a6472;
+  font-weight: 500;
+}
+
+/* --- Non-blocking confirmation, in place of window.alert() --- */
+.notice-message {
+  color: #0b4f2c;
+  background: #eefaf2;
+  border: 1px solid #bfe5cd;
+  border-left: 4px solid #198754;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  margin-top: 1rem;
 }

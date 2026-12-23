@@ -11,6 +11,7 @@ const DashboardPage = () => {
   const [showBalance, setShowBalance] = useState(true);
   const [showAccountModal, setShowAccountModal] = useState(false);
   const [showFrozenPopup, setShowFrozenPopup] = useState(false);
+  const [copied, setCopied] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -57,7 +58,7 @@ const DashboardPage = () => {
         <div className="d-flex justify-content-between align-items-center mb-4">
           <div>
             <div className="page-header-subtitle">{formattedDate}</div>
-            <div className="page-header-title">{greeting}, {user.full_name?.split(' ')[0]}</div>
+            <h1 className="page-header-title">{greeting}, {user.full_name?.split(' ')[0]}</h1>
           </div>
           <div className="bg-white rounded-circle shadow-sm d-flex justify-content-center align-items-center" style={{ width: '56px', height: '56px', border: '1px solid rgba(0,0,0,0.05)' }}>
             <i className={`fas ${user.status === 'Frozen' ? 'fa-user-lock text-danger' : 'fa-sun text-warning'}`} style={{ fontSize: '1.5rem' }}></i>
@@ -67,7 +68,18 @@ const DashboardPage = () => {
         {/* Balances & Accounts Grid */}
         <div className="row mb-4">
           <div className="col-12">
-            <div className="premium-balance-card" onClick={() => setShowAccountModal(true)} style={{ cursor: 'pointer' }}>
+            <div
+              className="premium-balance-card"
+              role="button"
+              tabIndex={0}
+              aria-haspopup="dialog"
+              aria-label="View account details"
+              onClick={() => setShowAccountModal(true)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setShowAccountModal(true); }
+              }}
+              style={{ cursor: 'pointer' }}
+            >
               <div className="d-flex justify-content-between align-items-start mb-4">
                 <div style={{ position: 'relative', zIndex: 1 }}>
                   <small className="text-uppercase" style={{ letterSpacing: '1px', fontWeight: 600, fontSize: '0.75rem', opacity: 0.8 }}>Total Available Balance</small>
@@ -82,11 +94,18 @@ const DashboardPage = () => {
                 </div>
                 <div className="d-flex align-items-center" style={{ gap: '15px', position: 'relative', zIndex: 1 }}>
                   {user.status !== 'Frozen' && (
-                    <span onClick={(e) => { e.stopPropagation(); setShowBalance(!showBalance); }} title="Toggle Balance Visibility" style={{ cursor: 'pointer', opacity: 0.8 }} className="hover-opacity-100 transition-all">
-                      <i className={`fas ${showBalance ? 'fa-eye-slash' : 'fa-eye'} text-white fs-4`}></i>
-                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); setShowBalance(!showBalance); }}
+                      aria-label={showBalance ? 'Hide balance' : 'Show balance'}
+                      aria-pressed={!showBalance}
+                      className="hover-opacity-100 transition-all btn p-0 border-0 bg-transparent d-flex align-items-center justify-content-center"
+                      style={{ cursor: 'pointer', opacity: 0.8, width: '44px', height: '44px' }}
+                    >
+                      <i className={`fas ${showBalance ? 'fa-eye-slash' : 'fa-eye'} text-white fs-4`} aria-hidden="true"></i>
+                    </button>
                   )}
-                  <div className="bg-white bg-opacity-25 p-3 rounded-lg backdrop-blur d-none d-sm-flex align-items-center justify-content-center border border-light border-opacity-25">
+                  <div className="bg-white bg-opacity-25 p-3 rounded-3 d-none d-sm-flex align-items-center justify-content-center border border-light border-opacity-25" style={{ backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}>
                     <i className={`fas ${user.status === 'Frozen' ? 'fa-lock' : 'fa-shield-check'} fs-4 text-white`}></i>
                   </div>
                 </div>
@@ -102,7 +121,7 @@ const DashboardPage = () => {
         <div className="row">
           {/* Left Column: Actions */}
           <div className="col-lg-5 mb-4 delay-100 animate-fade-in-up">
-            <h5 className="font-weight-bold mb-3" style={{ color: '#001f54' }}>Quick Actions</h5>
+            <h5 className="fw-bold mb-3" style={{ color: '#001f54' }}>Quick Actions</h5>
             <div className="row g-3">
               {[
                 { label: 'Transfer', icon: 'fa-paper-plane', color: '#0d6efd', bg: 'rgba(13, 110, 253, 0.1)', path: '/dashboard/transfers' },
@@ -111,19 +130,22 @@ const DashboardPage = () => {
                 { label: 'Crypto', icon: 'fa-bitcoin', color: '#f7931a', bg: 'rgba(247, 147, 26, 0.1)', path: '/dashboard/crypto' }
               ].map(action => (
                 <div key={action.label} className="col-6">
-                  <div className="action-squircle" onClick={(e) => {
-                    if (user.status === 'Frozen' && (action.label === 'Transfer' || action.label === 'Withdraw')) {
-                      e.preventDefault();
-                      setShowFrozenPopup(true);
-                    } else {
-                      navigate(action.path);
-                    }
-                  }}>
+                  <button
+                    type="button"
+                    className="action-squircle w-100"
+                    onClick={() => {
+                      if (user.status === 'Frozen' && (action.label === 'Transfer' || action.label === 'Withdraw')) {
+                        setShowFrozenPopup(true);
+                      } else {
+                        navigate(action.path);
+                      }
+                    }}
+                  >
                     <div className="action-icon-wrapper" style={{ color: action.color, backgroundColor: action.bg }}>
-                      <i className={`fas ${action.icon}`}></i>
+                      <i className={`fas ${action.icon}`} aria-hidden="true"></i>
                     </div>
-                    <span className="font-weight-bold" style={{ color: '#343a40', fontSize: '0.95rem' }}>{action.label}</span>
-                  </div>
+                    <span className="fw-bold" style={{ color: '#343a40', fontSize: '0.95rem' }}>{action.label}</span>
+                  </button>
                 </div>
               ))}
             </div>
@@ -132,7 +154,7 @@ const DashboardPage = () => {
           {/* Right Column: Transactions */}
           <div className="col-lg-7 mb-4 delay-200 animate-fade-in-up">
             <div className="d-flex justify-content-between align-items-center mb-3">
-              <h5 className="font-weight-bold mb-0" style={{ color: '#001f54' }}>Recent Transactions</h5>
+              <h5 className="fw-bold mb-0" style={{ color: '#001f54' }}>Recent Transactions</h5>
               <button className="btn btn-link text-decoration-none p-0 fw-bold" onClick={() => navigate('/dashboard/statements')}>View All</button>
             </div>
             
@@ -144,10 +166,10 @@ const DashboardPage = () => {
                       <i className={`fas ${tx.type === 'credit' ? 'fa-arrow-down' : 'fa-arrow-up'}`}></i>
                     </div>
                     <div className="flex-grow-1" style={{ minWidth: 0 }}>
-                      <p className="mb-0 font-weight-bold text-dark text-truncate">{tx.description}</p>
+                      <p className="mb-0 fw-bold text-dark text-truncate">{tx.description}</p>
                       <small className="text-muted text-truncate d-block">{new Date(tx.transaction_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</small>
                     </div>
-                    <div className={`text-right ${tx.type === 'credit' ? 'text-success' : 'text-danger'} font-weight-bold flex-shrink-0 ms-2`} style={{ fontSize: '1.1rem' }}>
+                    <div className={`text-end ${tx.type === 'credit' ? 'text-success' : 'text-danger'} fw-bold flex-shrink-0 ms-2`} style={{ fontSize: '1.1rem' }}>
                       {tx.type === 'credit' ? '+' : '-'}${tx.amount?.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                     </div>
                   </div>
@@ -165,18 +187,27 @@ const DashboardPage = () => {
 
       {/* Simplified Account Details Modal */}
       {showAccountModal && (
-        <div className="modal show d-block animate-fade-in-up" tabIndex="-1" style={{ backgroundColor: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(8px)', zIndex: 2000 }}>
+        <div
+          className="modal show d-block animate-fade-in-up"
+          tabIndex="-1"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Account overview"
+          onKeyDown={(e) => { if (e.key === 'Escape') setShowAccountModal(false); }}
+          style={{ backgroundColor: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(8px)', zIndex: 2000 }}
+        >
           <div className="modal-dialog modal-dialog-centered px-3" style={{ maxWidth: '480px' }}>
             <div className="neo-card modal-content border-0 p-4">
               <div className="d-flex justify-content-between align-items-center mb-4">
-                <h5 className="mb-0 font-weight-bold" style={{ color: '#001f54' }}>Account Overview</h5>
-                <button type="button" className="btn-close shadow-none" onClick={() => setShowAccountModal(false)}></button>
+                <h5 className="mb-0 fw-bold" style={{ color: '#001f54' }}>Account Overview</h5>
+                <button type="button" className="btn-close shadow-none" onClick={() => setShowAccountModal(false)} aria-label="Close account overview"></button>
               </div>
 
               <div className="account-details-grid">
+                <p className="visually-hidden" role="status">{copied ? 'Copied to clipboard' : ''}</p>
                 <div className="p-3 bg-light rounded-3 border border-light shadow-sm mb-4">
                   <label className="text-muted small text-uppercase fw-bold d-block mb-1" style={{ fontSize: '0.65rem', letterSpacing: '0.5px' }}>Account Holder</label>
-                  <p className="h6 font-weight-bold mb-0 text-dark">{user.full_name}</p>
+                  <p className="h6 fw-bold mb-0 text-dark">{user.full_name}</p>
                 </div>
 
                 <div className="row g-3">
@@ -194,8 +225,12 @@ const DashboardPage = () => {
                         <div className="d-flex align-items-center">
                           <span className={`fw-bold text-dark ${detail.isMono ? 'font-monospace' : ''} ${detail.copy ? 'me-2' : ''}`}>{detail.value}</span>
                           {detail.copy && (
-                            <button className="btn btn-sm btn-link p-0 text-decoration-none" onClick={() => navigator.clipboard.writeText(detail.value)} title="Copy">
-                              <i className="far fa-copy text-muted" style={{ fontSize: '0.8rem' }}></i>
+                            <button
+                              className="btn btn-sm btn-link p-0 text-decoration-none"
+                              onClick={() => { navigator.clipboard.writeText(detail.value); setCopied(true); setTimeout(() => setCopied(false), 2000); }}
+                              aria-label={`Copy ${detail.label}`}
+                            >
+                              <i className={`far ${copied ? 'fa-check-circle text-success' : 'fa-copy text-muted'}`} style={{ fontSize: '0.8rem' }} aria-hidden="true"></i>
                             </button>
                           )}
                         </div>

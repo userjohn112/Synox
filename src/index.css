@@ -55,3 +55,73 @@ body {
 .custom-number-input[type=number] {
   -moz-appearance: textfield;
 }
+
+/* ============================================================
+ * Hover utilities referenced by the pages.
+ * These class names were used in JSX but never defined, so the
+ * elements had no hover feedback at all.
+ * ============================================================ */
+.hover-white:hover {
+  color: #ffffff !important;
+}
+
+.hover-opacity-100:hover {
+  opacity: 1 !important;
+}
+
+.hover-bg-primary:hover {
+  background-color: #002D72 !important;
+}
+
+.hover-bg-primary:hover,
+.hover-text-white:hover {
+  color: #ffffff !important;
+}
+
+/* Lets a flex child shrink below its content width so text-truncate works. */
+.min-width-0 {
+  min-width: 0 !important;
+}
+
+/* ============================================================
+ * Accessibility
+ * ============================================================ */
+
+/* The legacy theme strips Bootstrap's focus ring (`box-shadow: none`) without
+ * replacing it, which left keyboard users with no visible focus anywhere.
+ * One consistent, high-contrast indicator for every interactive element. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid #0057d9;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.premium-balance-card:focus-visible,
+.action-squircle:focus-visible,
+.tx-row:focus-visible {
+  outline: 3px solid #d4af37;
+  outline-offset: 3px;
+}
+
+/* Respect the OS "reduce motion" setting. The theme animates almost every
+ * block in on scroll and on route change, which can trigger motion sickness. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* These start at opacity 0 and are revealed by an animation, so they must be
+     forced visible rather than merely un-animated. */
+  .brand-headline,
+  .brand-subtext,
+  .animate-fade-in-up,
+  .wow {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

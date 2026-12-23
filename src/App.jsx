@@ -13,6 +13,7 @@ import NotificationsPage from './pages/NotificationsPage';
 import AdminControlPanelPage from './pages/AdminControlPanelPage';
 import DepositPage from './pages/DepositPage';
 import WithdrawPage from './pages/WithdrawPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 function App() {
   return (
@@ -32,6 +33,9 @@ function App() {
         <Route path="/dashboard/notifications" element={<NotificationsPage />} />
         <Route path="/dashboard/crypto/notifications" element={<NotificationsPage />} />
         <Route path="/admin" element={<AdminControlPanelPage />} />
+        {/* Catch-all. Without this, an unmatched address rendered a blank
+            white document with no branding and no way back. */}
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Router>
   );

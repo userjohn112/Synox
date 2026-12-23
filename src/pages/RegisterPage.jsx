@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { SynoxDB } from '../lib/synoxDB';
 import Logo from '../components/common/Logo';
@@ -9,6 +9,13 @@ const STEP_MESSAGES = {
   4: 'Processing documents...',
   submit: 'Creating your account...'
 };
+
+const STEPS = [
+  { n: 1, label: 'Account' },
+  { n: 2, label: 'Personal' },
+  { n: 3, label: 'Documents' },
+  { n: 4, label: 'Security' }
+];
 
 const DOC_TYPES = [
   { value: 'passport', label: 'International Passport', icon: 'fa-passport' },
@@ -44,10 +51,28 @@ const RegisterPage = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
+  const docSelectorRef = useRef(null);
+
   useEffect(() => {
     document.body.className = 'show-login';
     return () => { document.body.className = ''; };
   }, []);
+
+  useEffect(() => {
+    if (!showDocSelector) return;
+    const onPointerDown = (e) => {
+      if (docSelectorRef.current && !docSelectorRef.current.contains(e.target)) {
+        setShowDocSelector(false);
+      }
+    };
+    const onKeyDown = (e) => { if (e.key === 'Escape') setShowDocSelector(false); };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [showDocSelector]);
 
   // Removed countdown effect since account is pending approval
 
@@ -90,9 +115,16 @@ const RegisterPage = () => {
       }
     }
     setError('');
+
+    // Stepping backwards is a correction, not a save — it should be instant.
+    if (targetStep < step) {
+      setStep(targetStep);
+      return;
+    }
+
     setStepTransitioning(true);
     setTransitionMsg(STEP_MESSAGES[targetStep] || 'Processing...');
-    setTimeout(() => { setStep(targetStep); setStepTransitioning(false); }, 2000);
+    setTimeout(() => { setStep(targetStep); setStepTransitioning(false); }, 900);
   };
 
   const handleSubmit = async (e) => {
@@ -236,11 +268,28 @@ const RegisterPage = () => {
           <div className="login-box" style={{ maxWidth: '600px', padding: '2.5rem 3rem' }}>
             <div className="logo-area" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
               <Logo variant="dark" size="medium" className="mb-4" />
-              <h3 className="font-weight-bold" style={{ color: '#002d72', fontSize: '1.5rem' }}>Create Your Account</h3>
+              <h3 className="fw-bold" style={{ color: '#002d72', fontSize: '1.5rem' }}>Create Your Account</h3>
               <p className="text-muted small text-uppercase" style={{ letterSpacing: '1px' }}>
                 Secure Registration
               </p>
             </div>
+
+            {/* Progress: the form runs to four steps but only ever announced
+                the current one, so applicants could not tell how much was left. */}
+            <ol className="reg-steps" aria-label="Registration progress">
+              {STEPS.map(({ n, label }) => (
+                <li
+                  key={n}
+                  className={`reg-step ${step === n ? 'is-current' : ''} ${step > n ? 'is-done' : ''}`}
+                  aria-current={step === n ? 'step' : undefined}
+                >
+                  <span className="reg-step__dot">
+                    {step > n ? <i className="fas fa-check" aria-hidden="true"></i> : n}
+                  </span>
+                  <span className="reg-step__label">{label}</span>
+                </li>
+              ))}
+            </ol>
 
             <form id="registrationForm" onSubmit={handleSubmit}>
 
@@ -266,12 +315,12 @@ const RegisterPage = () => {
                 </div>
               ) : (
                 <>
-                  {error && step !== 4 && <div className="error-message show">{error}</div>}
+                  {error && step !== 4 && <div className="error-message show" role="alert">{error}</div>}
 
                   {/* ── STEP 1: Account Information ── */}
                   {step === 1 && (
                     <div className="form-step" id="step-1">
-                      <div className="form-section-title">1. Account Information</div>
+                      <h2 className="form-section-title">Account Information</h2>
                       <div className="form-group form-floating mb-3">
                         <select className="form-select form-control" id="account_type" name="account_type"
                           style={{ paddingTop: '1.625rem', paddingBottom: '0.625rem' }}
@@ -319,7 +368,7 @@ const RegisterPage = () => {
                   {/* ── STEP 2: Personal Details ── */}
                   {step === 2 && (
                     <div className="form-step" id="step-2">
-                      <div className="form-section-title">2. Personal Details</div>
+                      <h2 className="form-section-title">Personal Details</h2>
 
                       {/* Profile Picture Upload */}
                       <div style={{ textAlign: 'center', marginBottom: '24px' }}>
@@ -410,17 +459,20 @@ const RegisterPage = () => {
                   {/* ── STEP 3: Verification Documents (Enhanced) ── */}
                   {step === 3 && (
                     <div className="form-step" id="step-3">
-                      <div className="form-section-title">3. Verification Documents</div>
+                      <h2 className="form-section-title">Verification Documents</h2>
 
                       {/* Document Type Selector (Slide Down) */}
-                      <div style={{ marginBottom: '20px', position: 'relative' }}>
-                        <label style={{ fontSize: '0.78rem', fontWeight: 600, color: '#8094ae', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '10px', display: 'block' }}>
+                      <div ref={docSelectorRef} style={{ marginBottom: '20px', position: 'relative' }}>
+                        <label style={{ fontSize: '0.78rem', fontWeight: 600, color: '#5a6472', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '10px', display: 'block' }}>
                           Document Type
                         </label>
-                        <div
+                        <button
+                          type="button"
                           onClick={() => setShowDocSelector(!showDocSelector)}
+                          aria-haspopup="listbox"
+                          aria-expanded={showDocSelector}
                           style={{
-                            padding: '14px 16px', borderRadius: '12px', border: '1.5px solid #e8ecf3',
+                            width: '100%', padding: '14px 16px', borderRadius: '12px', border: '1.5px solid #c4cdd8',
                             background: '#fff', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center'
                           }}
                         >
@@ -432,20 +484,24 @@ const RegisterPage = () => {
                           ) : (
                             <span style={{ color: '#8094ae', fontSize: '0.85rem', fontWeight: 500 }}>Select Document Type...</span>
                           )}
-                          <i className={`fas fa-chevron-${showDocSelector ? 'up' : 'down'}`} style={{ color: '#8094ae', fontSize: '0.8rem' }}></i>
-                        </div>
+                          <i className={`fas fa-chevron-${showDocSelector ? 'up' : 'down'}`} style={{ color: '#5a6472', fontSize: '0.8rem' }} aria-hidden="true"></i>
+                        </button>
                         
                         {/* Dropdown Menu */}
                         {showDocSelector && (
                           <div style={{
                             position: 'absolute', top: '100%', left: 0, right: 0, marginTop: '8px',
                             background: '#fff', borderRadius: '12px', border: '1px solid #e8ecf3',
-                            boxShadow: '0 10px 25px rgba(0,0,0,0.05)', zIndex: 10, overflow: 'hidden'
-                          }}>
+                            boxShadow: '0 10px 25px rgba(0,0,0,0.12)', zIndex: 10, overflow: 'hidden'
+                          }} role="listbox" aria-label="Document type">
                             {DOC_TYPES.map((doc, idx) => (
-                              <div key={doc.value}
+                              <button key={doc.value}
+                                type="button"
+                                role="option"
+                                aria-selected={selectedDocType === doc.value}
                                 onClick={() => { setSelectedDocType(doc.value); setShowDocSelector(false); }}
                                 style={{
+                                  width: '100%', textAlign: 'left', border: 'none',
                                   padding: '14px 16px', display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer',
                                   borderBottom: idx < DOC_TYPES.length - 1 ? '1px solid #f4f6fb' : 'none',
                                   background: selectedDocType === doc.value ? '#f8f9fb' : '#fff'
@@ -455,7 +511,7 @@ const RegisterPage = () => {
                                   <i className={`fas ${doc.icon}`} style={{ color: '#002D72', fontSize: '0.8rem' }}></i>
                                 </div>
                                 <span style={{ fontWeight: 600, fontSize: '0.85rem', color: '#1a1a2e' }}>{doc.label}</span>
-                              </div>
+                              </button>
                             ))}
                           </div>
                         )}
@@ -549,7 +605,7 @@ const RegisterPage = () => {
                   {/* ── STEP 4: Security ── */}
                   {step === 4 && (
                     <div className="form-step" id="step-4">
-                      <div className="form-section-title">4. Security</div>
+                      <h2 className="form-section-title">Security</h2>
                       <div className="row">
                         <div className="col-md-6 mb-3">
                           <div className="form-group form-floating">
@@ -589,7 +645,7 @@ const RegisterPage = () => {
               )}
 
               <div className="text-center mt-4">
-                <p className="small text-dark font-weight-bold" style={{ color: '#002d72' }}>
+                <p className="small text-dark fw-bold" style={{ color: '#002d72' }}>
                   Already Have An Account? <Link to="/login" style={{ color: '#9e7a2e', textDecoration: 'underline' }}>Login here</Link>
                 </p>
                 <p className="small text-muted mb-0 mt-3">

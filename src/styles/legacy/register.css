@@ -2,11 +2,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
 
 :root {
-  --main-gradient: linear-gradient(45deg, #00F1B5, #D9FF43);
-  --brand-teal: #003D3F;
-  --dark-teal: #012A2B;
-  --light-bg: #F8FBFB;
-  --border-color: #E4EEEF;
+  /* Synox brand: navy primary, gold accent (matches login-page-css.css and
+     modern-dashboard.css). The mint/lime values below came from the stock
+     template and clashed with every other screen. */
+  --main-gradient: linear-gradient(135deg, #003a99, #002d72);
+  --brand-teal: #002d72;
+  --dark-teal: #001a45;
+  --brand-gold: #c5a572;
+  --brand-gold-dark: #9e7a2e;
+  --light-bg: #f7f9fc;
+  --border-color: #dce3ec;
 }
 
 body {
@@ -59,7 +64,7 @@ body {
   color: var(--brand-teal);
   margin-bottom: 25px;
   margin-top: 40px;
-  border-left: 4px solid #00F1B5;
+  border-left: 4px solid var(--brand-gold);
   padding-left: 15px;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -80,7 +85,7 @@ body {
   font-size: 15px;
   font-weight: 600;
   margin-bottom: 8px;
-  color: #444;
+  color: #33415c;
 }
 
 .required-star {
@@ -105,8 +110,8 @@ body {
 .form-group .form-control:focus,
 .form-group .form-select:focus {
   background-color: #FFFFFF;
-  border-color: #00F1B5;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  border-color: var(--brand-gold-dark);
+  box-shadow: 0 0 0 3px rgba(197, 165, 114, 0.25);
 }
 
 /* Register Button */
@@ -121,18 +126,18 @@ body {
   transition: all 400ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
   border: 0;
   background: var(--main-gradient);
-  color: var(--brand-teal);
+  color: #ffffff;
   width: 100%;
   margin-top: 30px;
   cursor: pointer;
   text-transform: uppercase;
   letter-spacing: 2px;
-  box-shadow: 0 10px 25px rgba(0, 241, 181, 0.2);
+  box-shadow: 0 10px 25px rgba(0, 45, 114, 0.25);
 }
 
 .btn-register:hover {
   transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(0, 241, 181, 0.3);
+  box-shadow: 0 15px 35px rgba(0, 45, 114, 0.35);
 }
 
 /* Footer Links */
@@ -140,14 +145,14 @@ body {
   text-align: center;
   margin-top: 30px;
   font-size: 16px;
-  color: #888;
+  color: #5a6472;
 }
 
 .footer-links a {
   color: var(--brand-teal);
   font-weight: 700;
   text-decoration: none;
-  border-bottom: 2px solid #00F1B5;
+  border-bottom: 2px solid var(--brand-gold);
   padding-bottom: 2px;
   margin-left: 5px;
 }
@@ -171,5 +176,128 @@ body {
 
   .form-section-title {
     font-size: 18px;
+  }
+}
+
+/* ============================================================
+ * Registration progress
+ * The form has four steps but used to show only "1. Account
+ * Information", so applicants had no idea how long it ran.
+ * ============================================================ */
+.reg-steps {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  counter-reset: none;
+}
+
+.reg-step {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+/* Connector line between the dots */
+.reg-step::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--border-color);
+}
+
+.reg-step:first-child::before {
+  display: none;
+}
+
+.reg-step.is-done::before,
+.reg-step.is-current::before {
+  background: #002d72;
+}
+
+.reg-step__dot {
+  position: relative;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background: #fff;
+  color: #8e99ad;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.reg-step.is-current .reg-step__dot {
+  border-color: #002d72;
+  background: #002d72;
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(0, 45, 114, 0.12);
+}
+
+.reg-step.is-done .reg-step__dot {
+  border-color: #002d72;
+  background: #fff;
+  color: #002d72;
+}
+
+.reg-step__label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #8e99ad;
+}
+
+.reg-step.is-current .reg-step__label,
+.reg-step.is-done .reg-step__label {
+  color: #002d72;
+}
+
+/* ============================================================
+ * Select controls
+ * `.form-control { background: transparent }` in login-page-css.css is a
+ * shorthand, so it wiped Bootstrap's background-image — which is how a
+ * <select> draws its chevron. The selects rendered as blank boxes with no
+ * hint that they open anything. Restore the indicator.
+ * ============================================================ */
+.form-group .form-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2333415c' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 15px 11px;
+  padding-right: 2.75rem;
+  appearance: none;
+}
+
+/* Keep every control in the form the same height; the selects were taller
+   than the text inputs next to them. */
+.form-group .form-control,
+.form-group .form-select {
+  min-height: 56px;
+}
+
+.form-section-title {
+  font-size: 0.8rem;
+  letter-spacing: 1.2px;
+}
+
+@media (max-width: 420px) {
+  .reg-step__label {
+    display: none;
   }
 }

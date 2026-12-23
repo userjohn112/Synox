@@ -157,21 +157,21 @@ const TransfersPage = () => {
 
   return (
     <DashboardLayout notificationType="bank">
-      <div className="container-fluid py-4 py-md-5">
+      <div className="py-2 py-md-3">
         <div className="row justify-content-center">
           <div className="col-12 col-md-10 col-lg-7 col-xl-6">
 
             {/* Header */}
             <div className="text-center mb-4 mb-md-5 animate-fade-in-up">
               <div className="page-header-subtitle">Banking</div>
-              <div className="page-header-title">
-                {step <= 3 ? 'Send Money' : step === 4 ? 'Processing...' : 'Transfer Complete'}
-              </div>
+              <h1 className="page-header-title">
+                {step <= 3 ? 'Send Money' : step === 4 ? 'Processing\u2026' : 'Transfer Complete'}
+              </h1>
             </div>
 
             {/* Stepper */}
             {step < 5 && step !== 4 && (
-              <div className="d-flex align-items-center justify-content-center mb-4 mb-md-5 px-2 animate__animated animate__fadeIn">
+              <div className="d-flex align-items-center justify-content-center mb-4 mb-md-5 px-2 animated fadeIn">
                 {stepLabels.map((label, idx) => {
                   const s = idx + 1;
                   const adjustedStep = step >= 4 ? 4 : step;
@@ -190,12 +190,12 @@ const TransfersPage = () => {
                           }}>
                           {adjustedStep > s ? <i className="fas fa-check"></i> : s}
                         </div>
-                        <span className="mt-2 small fw-bold text-uppercase d-none d-sm-block" style={{ fontSize: '0.6rem', color: adjustedStep >= s ? BRAND_BLUE : '#ced4da', letterSpacing: '1px' }}>
+                        <span className="mt-2 small fw-bold text-uppercase d-none d-sm-block" style={{ fontSize: '0.6rem', color: adjustedStep >= s ? BRAND_BLUE : '#8e99ad', letterSpacing: '1px' }}>
                           {label}
                         </span>
                       </div>
                       {idx < 3 && (
-                        <div className="flex-grow-1 mx-1 mx-sm-2" style={{ height: '2px', background: adjustedStep > s ? BRAND_BLUE : '#dee2e6', marginTop: '-20px', transition: 'all 0.3s ease' }}></div>
+                        <div className="flex-grow-1 mx-1 mx-sm-2" style={{ height: '2px', background: adjustedStep > s ? BRAND_BLUE : '#dee2e6', marginTop: '-22px', transition: 'all 0.3s ease' }} aria-hidden="true"></div>
                       )}
                     </React.Fragment>
                   );
@@ -208,7 +208,7 @@ const TransfersPage = () => {
 
                 {/* ═══════════ STEP 1: FORM ═══════════ */}
                 {step === 1 && (
-                  <div className="animate__animated animate__fadeIn">
+                  <div className="animated fadeIn">
                     {/* Tab Switcher */}
                     <div className="d-flex bg-light p-1 rounded-3 mb-4" style={{ borderRadius: '12px' }}>
                       <button
@@ -327,7 +327,7 @@ const TransfersPage = () => {
 
                 {/* ═══════════ STEP 2: REVIEW ═══════════ */}
                 {step === 2 && (
-                  <div className="animate__animated animate__fadeIn">
+                  <div className="animated fadeIn">
                     <div className="text-center mb-4">
                       <div className="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3 shadow-sm" style={{ width: '56px', height: '56px', background: LIGHT_BLUE }}>
                         <i className="fas fa-file-invoice" style={{ color: BRAND_BLUE, fontSize: '1.3rem' }}></i>
@@ -414,7 +414,7 @@ const TransfersPage = () => {
 
                 {/* ═══════════ STEP 3: COT CODE ═══════════ */}
                 {step === 3 && (
-                  <div className="animate__animated animate__fadeIn">
+                  <div className="animated fadeIn">
                     <div className="text-center mb-4">
                       <div className="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3 shadow-sm" style={{ width: '64px', height: '64px', background: LIGHT_BLUE }}>
                         <i className="fas fa-envelope-open-text" style={{ color: BRAND_BLUE, fontSize: '1.5rem' }}></i>
@@ -470,7 +470,7 @@ const TransfersPage = () => {
 
                 {/* ═══════════ STEP 4: PROCESSING ═══════════ */}
                 {step === 4 && (
-                  <div className="text-center py-5 animate__animated animate__fadeIn">
+                  <div className="text-center py-5 animated fadeIn">
                     <div className="spinner-border mb-4" style={{ width: '3.5rem', height: '3.5rem', color: BRAND_BLUE, borderWidth: '3px' }} role="status"></div>
                     
                   </div>
@@ -478,7 +478,7 @@ const TransfersPage = () => {
 
                 {/* ═══════════ STEP 5: SUCCESS ═══════════ */}
                 {step === 5 && (
-                  <div className="text-center animate__animated animate__zoomIn">
+                  <div className="text-center animated zoomIn">
                     <div className="mb-4">
                       <div className="bg-success text-white rounded-circle d-flex align-items-center justify-content-center mx-auto shadow-lg" style={{ width: '80px', height: '80px' }}>
                         <i className="fas fa-check fs-1"></i>

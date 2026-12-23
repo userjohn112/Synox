@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-const Logo = ({ variant = 'light', size = 'medium', className = '' }) => {
+const Logo = ({ variant = 'light', size = 'medium', className = '', to = '/' }) => {
   const logoPath = '/LOGO-removebg-preview (1).png';
   
   const isDark = variant === 'dark';
@@ -16,11 +16,18 @@ const Logo = ({ variant = 'light', size = 'medium', className = '' }) => {
   const currentSize = sizes[size] || sizes.medium;
 
   return (
-    <Link to="/" className={className} style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', gap: '8px' }}>
+    <Link to={to} className={className} style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', gap: '8px' }}>
       <img 
         src={logoPath} 
-        alt="Synox Banking Logo" 
-        style={{ height: currentSize.height, width: 'auto', objectFit: 'contain' }} 
+        alt="Synox Banking" 
+        style={{
+          height: currentSize.height,
+          width: 'auto',
+          objectFit: 'contain',
+          /* The mark is dark artwork. On the light variant it sits on a navy
+             surface, where it was almost invisible until now. */
+          filter: isDark ? 'none' : 'brightness(0) invert(1)'
+        }} 
       />
       <span style={{ 
         fontSize: currentSize.fontSize, 

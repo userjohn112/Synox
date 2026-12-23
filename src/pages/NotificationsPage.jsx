@@ -27,11 +27,11 @@ const NotificationsPage = () => {
 
   return (
     <DashboardLayout>
-      <div className="container-fluid py-4 animate-fade-in-up">
+      <div className="animate-fade-in-up">
         <div className="d-flex justify-content-between align-items-center mb-4">
           <div>
             <div className="page-header-subtitle">Account</div>
-            <div className="page-header-title">Notifications</div>
+            <h1 className="page-header-title">Notifications</h1>
           </div>
           <span className="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 fw-bold" style={{ fontSize: '0.8rem' }}>{notifications.length} Total Alerts</span>
         </div>
@@ -42,7 +42,7 @@ const NotificationsPage = () => {
               <div key={notif.id} className="p-4 border-bottom hover-bg-light transition-all" style={{ opacity: notif.is_read ? 0.7 : 1 }}>
                 <div className="d-flex align-items-start">
                   <div className="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 me-3" style={{ width: '48px', height: '48px', background: '#f8f9fa', color: '#001f54' }}>
-                    <i className={`fas ${notif.title.toLowerCase().includes('withdraw') ? 'fa-arrow-up' : notif.title.toLowerCase().includes('deposit') || notif.title.toLowerCase().includes('purchase') ? 'fa-arrow-down' : 'fa-bell'}`}></i>
+                    <i className={`fas ${(notif.title || '').toLowerCase().includes('withdraw') ? 'fa-arrow-up' : (notif.title || '').toLowerCase().includes('deposit') || (notif.title || '').toLowerCase().includes('purchase') ? 'fa-arrow-down' : 'fa-bell'}`} aria-hidden="true"></i>
                   </div>
                   <div className="flex-grow-1 min-width-0">
                     <div className="d-flex justify-content-between align-items-center mb-1 flex-wrap gap-2">

@@ -5,6 +5,7 @@ import { SynoxDB } from '../lib/synoxDB';
 
 const DepositPage = () => {
   const [step, setStep] = useState(1);
+  const [addressCopied, setAddressCopied] = useState(false);
   const [amount, setAmount] = useState('');
   const [selectedCoin, setSelectedCoin] = useState(''); // 'BTC' or 'USDT'
   const [receiptFile, setReceiptFile] = useState(null);
@@ -130,19 +131,19 @@ const DepositPage = () => {
 
   return (
     <DashboardLayout sidebarOverride={cryptoSidebarOverride} notificationType="crypto">
-      <div className="container-fluid py-4 py-md-5">
+      <div className="py-2 py-md-3">
         <div className="row justify-content-center">
           <div className="col-12 col-md-8 col-lg-6">
             
             {/* Header Section */}
             <div className="text-center mb-4 mb-md-5 animate-fade-in-up">
               <div className="page-header-subtitle">Crypto Hub</div>
-              <div className="page-header-title">Deposit Funds</div>
+              <h1 className="page-header-title">Deposit Funds</h1>
             </div>
 
             {/* Stepper */}
             {step < 4 && (
-              <div className="d-flex align-items-center justify-content-center mb-4 mb-md-5 px-3 animate__animated animate__fadeIn">
+              <div className="d-flex align-items-center justify-content-center mb-4 mb-md-5 px-3 animated fadeIn">
                 {[1, 2, 3].map((s, idx) => (
                   <React.Fragment key={s}>
                     <div className="d-flex flex-column align-items-center">
@@ -157,12 +158,12 @@ const DepositPage = () => {
                            }}>
                         {step > s ? <i className="fas fa-check"></i> : s}
                       </div>
-                      <span className="mt-2 small fw-bold text-uppercase d-none d-md-block" style={{ fontSize: '0.6rem', color: step >= s ? BRAND_BLUE : '#ced4da', letterSpacing: '1px' }}>
+                      <span className="mt-2 small fw-bold text-uppercase d-none d-sm-block" style={{ fontSize: '0.6rem', color: step >= s ? BRAND_BLUE : '#8e99ad', letterSpacing: '1px' }}>
                         {s === 1 ? 'Amount' : s === 2 ? 'Asset' : 'Payment'}
                       </span>
                     </div>
                     {idx < 2 && (
-                      <div className="flex-grow-1 mx-2" style={{ height: '2px', background: step > s ? BRAND_BLUE : '#dee2e6', marginTop: '-20px' }}></div>
+                      <div className="flex-grow-1 mx-2" style={{ height: '2px', background: step > s ? BRAND_BLUE : '#dee2e6', marginTop: '-22px' }} aria-hidden="true"></div>
                     )}
                   </React.Fragment>
                 ))}
@@ -182,7 +183,7 @@ const DepositPage = () => {
                   <>
                     {/* STEP 1: AMOUNT */}
                     {step === 1 && (
-                      <div className="animate__animated animate__fadeIn">
+                      <div className="animated fadeIn">
                         <div className="text-center mb-4">
                           <div className="h5 fw-bold mb-1">How much would you like to deposit?</div>
                           <p className="text-muted small">Enter the amount in USD</p>
@@ -221,7 +222,7 @@ const DepositPage = () => {
 
                     {/* STEP 2: ASSET SELECTION */}
                     {step === 2 && (
-                      <div className="animate__animated animate__fadeIn">
+                      <div className="animated fadeIn">
                         <div className="text-center mb-4">
                           <div className="h5 fw-bold mb-1">Choose your deposit asset</div>
                           <p className="text-muted small">Select the cryptocurrency you want to send</p>
@@ -273,7 +274,7 @@ const DepositPage = () => {
 
                     {/* STEP 3: PAYMENT DETAILS */}
                     {step === 3 && (
-                      <div className="animate__animated animate__fadeIn">
+                      <div className="animated fadeIn">
                         <div className="text-center mb-4">
                           <h5 className="fw-bold mb-1">Make your Payment</h5>
                           <p className="text-muted small">Send exactly <strong>${parseFloat(amount).toLocaleString()}</strong> worth of <strong>{selectedCoin}</strong></p>
@@ -299,21 +300,27 @@ const DepositPage = () => {
                                 style={{ fontSize: '0.75rem', color: BRAND_BLUE }}
                               />
                               <button 
+                                type="button"
                                 className="btn btn-dark px-4" 
+                                aria-label="Copy deposit address"
                                 onClick={() => {
                                   navigator.clipboard.writeText(WALLETS[selectedCoin]);
-                                  alert('Address copied to clipboard!');
+                                  setAddressCopied(true);
+                                  setTimeout(() => setAddressCopied(false), 2000);
                                 }}
                               >
-                                <i className="fas fa-copy"></i>
+                                <i className={`fas ${addressCopied ? 'fa-check' : 'fa-copy'}`} aria-hidden="true"></i>
                               </button>
                             </div>
+                            <small className="d-block mt-2 fw-bold text-success" role="status" style={{ minHeight: '1.2em' }}>
+                              {addressCopied ? 'Address copied to clipboard' : ''}
+                            </small>
                           </div>
                         </div>
 
                         <div className="mb-5">
                           <h6 className="fw-bold mb-3 d-flex align-items-center">
-                            <i className="fas fa-file-invoice me-2 text-muted"></i>
+                            <i className="fas fa-file-invoice me-2 text-muted" aria-hidden="true"></i>
                             Upload Payment Receipt
                           </h6>
                           <div 
@@ -352,7 +359,7 @@ const DepositPage = () => {
 
                     {/* STEP 4: SUCCESS */}
                     {step === 4 && (
-                      <div className="text-center animate__animated animate__zoomIn">
+                      <div className="text-center animated zoomIn">
                         <div className="mb-4">
                           <div className="bg-success text-white rounded-circle d-flex align-items-center justify-content-center mx-auto shadow-lg" style={{ width: '80px', height: '80px' }}>
                             <i className="fas fa-check fs-1"></i>
@@ -390,7 +397,7 @@ const DepositPage = () => {
               </div>
             </div>
 
-            <div className="text-center mt-5 animate__animated animate__fadeIn">
+            <div className="text-center mt-5 animated fadeIn">
               <div className="d-flex align-items-center justify-content-center gap-4">
                 <div className="text-muted small d-flex align-items-center gap-2">
                   <i className="fas fa-shield-alt text-success"></i>

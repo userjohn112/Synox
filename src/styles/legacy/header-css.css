@@ -305,3 +305,79 @@
 .decoration_item.icon_star_2 {
   display: none !important;
 }
+/* ============================================================
+ * Fixes for behaviour the template's jQuery used to supply
+ * ============================================================ */
+
+/* The menu button sits on the translucent glass header over a dark hero, so
+ * `color:#000` made it invisible. It follows the header's own two states. */
+.site_header .navbar .navbar-toggler {
+  color: #fff !important;
+  background: transparent;
+  line-height: 1;
+  /* 44px minimum touch target (WCAG 2.5.5) */
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.site_header .navbar.is-fixed .navbar-toggler {
+  color: #002d72 !important;
+}
+
+/* Keep the brand legible in the solid (scrolled) header state. */
+.site_header .navbar.is-fixed .site_logo span {
+  color: #002d72 !important;
+}
+
+.site_header .navbar.is-fixed {
+  box-shadow: 0 2px 16px rgb(0 0 0 / 8%) !important;
+  border-color: rgb(0 0 0 / 6%) !important;
+}
+
+/* `.backtotop` is `display:none` until something marks it active. */
+.backtotop.active {
+  display: block;
+}
+
+.backtotop .scroll {
+  padding: 0;
+  cursor: pointer;
+}
+
+/* The desktop header buttons need a real focus ring; the theme removes the
+ * default one on `.btn-login`. */
+.header-btn .btn-login:focus-visible {
+  outline: 3px solid #ffd700;
+  outline-offset: 3px;
+}
+
+@media (max-width: 991px) {
+  /* The React drawer replaced the template's jQuery sidebar, but the old
+   * `.navbar-collapse` panel was still being laid out 320px wide just past
+   * the right edge, adding horizontal overflow on phones. */
+  .site_header .navbar-collapse {
+    display: none !important;
+  }
+
+  /* The brand lockup (mark + "Synox Banking & Trade") measured ~283px inside
+   * a ~315px content box, so the menu button no longer fit beside it and the
+   * header wrapped onto two rows. Scale the wordmark down on small screens. */
+  .site_header .site_logo span {
+    font-size: 0.95rem !important;
+  }
+
+  .site_header .site_logo img {
+    max-height: 34px;
+  }
+
+  .site_header .navbar {
+    flex-wrap: nowrap !important;
+  }
+}
+
+@media (max-width: 359px) {
+  /* Very narrow phones: keep the mark, drop the wordmark. */
+  .site_header .site_logo span {
+    display: none;
+  }
+}
