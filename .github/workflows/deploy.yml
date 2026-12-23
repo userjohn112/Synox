@@ -32,6 +32,13 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # GitHub Pages serves this repo at /Synox/. Remove this env block
+          # (and the CNAME step below) if the site moves to the apex domain.
+          VITE_BASE: /Synox/
+
+      - name: Drop CNAME (apex domain is served from another repo)
+        run: rm -f dist/CNAME
 
       - name: Copy index.html to 404.html for SPA routing
         run: cp dist/index.html dist/404.html
