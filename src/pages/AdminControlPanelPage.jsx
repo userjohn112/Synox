@@ -1986,7 +1986,7 @@ export default function AdminControlPanelPage() {
         <div className="admin-sidebar-logo">
           <div className="admin-sidebar-logo-inner">
             <div className="admin-sidebar-logo-icon" style={{ background: 'transparent', boxShadow: 'none' }}>
-              <img src="/LOGO-removebg-preview (1).png" alt="Synox Logo" style={{ width: '100%', height: 'auto', objectFit: 'contain' }} />
+              <img src={`${import.meta.env.BASE_URL}LOGO-removebg-preview (1).png`} alt="Synox Logo" style={{ width: '100%', height: 'auto', objectFit: 'contain' }} />
             </div>
             <div className="admin-sidebar-logo-text">
               SYNOX ADMIN

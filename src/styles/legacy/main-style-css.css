@@ -904,7 +904,6 @@ mark {
   left: -302px;
   width: 650px;
   height: 650px;
-  background-image: url("../images/btn_shape.webp");
   content: "";
   z-index: -1;
   background-repeat: no-repeat;
@@ -5732,7 +5731,6 @@ input[type="search"]::-webkit-search-results-decoration {
   background-size: 88px;
   background-repeat: no-repeat;
   background-position: center bottom;
-  background-image: url("../images/shape_4.svg");
 }
 
 .team_block.style_2 .social_icons_block {
