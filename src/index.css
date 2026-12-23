@@ -125,3 +125,26 @@ body {
     transform: none !important;
   }
 }
+
+/* ------------------------------------------------------------------
+   Badge contrast
+
+   The legacy template sets --bs-primary to a lime (#d9ff43) under
+   [data-bs-theme="light"], and the template's own components pair it
+   with dark text, which reads fine. The React markup, though, writes
+   `badge bg-primary text-white`, which put white on that lime at about
+   1.4:1 -- far under the 4.5:1 AA minimum, and the author line on every
+   news card was effectively unreadable.
+
+   Scoped to .badge so the template's dark-on-lime buttons and list
+   markers, which already pass, are left alone.
+   ------------------------------------------------------------------ */
+.badge.bg-primary {
+  background-color: #002d72 !important;
+  color: #fff !important;
+}
+
+.badge.bg-primary a,
+.badge.bg-primary .text-white {
+  color: #fff !important;
+}
